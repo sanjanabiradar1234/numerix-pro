@@ -235,6 +235,55 @@ def formulas_page():
     \]
     """)
 
+
+def formulas_page():
+    st.header("📘 Formula Sheet")
+    st.write("Easy formulas, explanations and solved examples.")
+
+    st.subheader("1. Euler's Theorem")
+    st.latex(r"a^{\phi(n)} \equiv 1 \pmod n")
+    st.info("Condition: a and n must be coprime (GCD = 1).")
+    st.write("Meaning: The remainder is 1 when a is raised to the power phi(n) and divided by n.")
+    st.write("Example: 2^6 = 64. When 64 is divided by 9, the remainder is 1.")
+    st.latex(r"2^6 \equiv 1 \pmod 9")
+
+    st.divider()
+    st.subheader("2. Euler's Totient Function")
+    st.latex(r"\phi(n)=n\prod_{p\mid n}\left(1-\frac{1}{p}\right)")
+    st.write("Meaning: It counts the positive integers from 1 to n that are coprime to n.")
+    st.write("Example: Find phi(10).")
+    st.latex(r"\phi(10)=10\left(1-\frac12\right)\left(1-\frac15\right)=4")
+    st.success("Answer: 4")
+
+    st.divider()
+    st.subheader("3. Wilson's Theorem")
+    st.latex(r"(p-1)! \equiv -1 \pmod p")
+    st.info("Condition: p must be a prime number.")
+    st.write("Meaning: A number p greater than 1 is prime if and only if (p-1)! leaves remainder p-1 when divided by p.")
+    st.write("Example: For p = 5, 4! = 24.")
+    st.latex(r"24 \bmod 5=4")
+    st.success("Answer: 5 is prime.")
+
+    st.divider()
+    st.subheader("4. Fermat's Little Theorem")
+    st.latex(r"a^{p-1}\equiv 1\pmod p")
+    st.info("Condition: p is prime and p does not divide a.")
+    st.write("Meaning: It helps us calculate remainders of large powers.")
+    st.write("Example: Find 3^6 mod 7.")
+    st.latex(r"3^6=729,\quad 729\bmod 7=1")
+    st.success("Answer: 1")
+
+    st.divider()
+    st.subheader("5. Modular Arithmetic")
+    st.latex(r"a\equiv b\pmod n")
+    st.write("Meaning: Both numbers leave the same remainder when divided by n.")
+    st.write("Example: 17 and 7 both leave remainder 2 when divided by 5.")
+    st.latex(r"17\equiv 7\pmod 5")
+    st.success("Answer: Both remainders are 2.")
+
+    st.divider()
+    st.info("Tip: Always check the conditions before applying a theorem.")
+    
 # ---------- Navigation ----------
 st.sidebar.title("🔢 NUMERIX PRO")
 st.sidebar.caption("Number Theory Learning Lab")
